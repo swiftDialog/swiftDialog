@@ -82,7 +82,7 @@ final class CadenceFailureDisplayTests: XCTestCase {
             ("sw-1", "Zoom", nil, .pending, nil),
             ("sw-2", "Chrome", "/tmp/chrome.png", .completed, nil),
             ("sw-3", "Teams", nil, .active, "40%"),
-            ("sw-4", "Okta", nil, .failed, "exit 2"),
+            ("sw-4", "Okta", nil, .failed, "exit 2")
         ])!
         XCTAssertEqual(run.entries.map(\.id), ["sw-2", "sw-4", "sw-3", "sw-1"], "finished, running, waiting")
         XCTAssertEqual(run.entries[0].imagePath, "/tmp/chrome.png")

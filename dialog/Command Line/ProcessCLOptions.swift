@@ -64,7 +64,7 @@ func resolveInspectConfigSource(
         ("--jsonfile", jsonFilePath),
         ("--inspect-config", inspectConfigPath),
         ("DIALOG_INSPECT_CONFIG", envPath),
-        ("standard location", standardLocationPath),
+        ("standard location", standardLocationPath)
     ]
     for src in fileSources {
         guard let p = src.path, !p.isEmpty, let data = readFile(p) else { continue }
@@ -293,7 +293,7 @@ func parseBoundaryDate(_ string: String) -> Date? {
 func clampDate(_ date: Date, min: Date?, max: Date?) -> Date {
     var result = date
     if let min, result < min { result = min }
-    if let max, (min == nil || min! <= max), result > max { result = max }
+    if let max, min == nil || min! <= max, result > max { result = max }
     return result
 }
 
@@ -305,8 +305,11 @@ func parseBoundaryTime(_ string: String) -> DateComponents? {
     var trimmed = string.lowercased().trimmingCharacters(in: .whitespaces)
     guard !trimmed.isEmpty else { return nil }
     var isPM = false, isAM = false
-    if trimmed.hasSuffix("pm") { isPM = true; trimmed.removeLast(2) }
-    else if trimmed.hasSuffix("am") { isAM = true; trimmed.removeLast(2) }
+    if trimmed.hasSuffix("pm") {
+        isPM = true; trimmed.removeLast(2)
+    } else if trimmed.hasSuffix("am") {
+        isAM = true; trimmed.removeLast(2)
+    }
     trimmed = trimmed.trimmingCharacters(in: .whitespaces)
     let parts = trimmed.split(separator: ":", maxSplits: 1).map(String.init)
     guard let first = parts.first, var hour = Int(first) else { return nil }

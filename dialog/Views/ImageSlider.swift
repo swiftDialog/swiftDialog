@@ -7,6 +7,7 @@
 
 // Basis for this view was taken from the following stack overflow post https://stackoverflow.com/questions/58896661/swiftui-create-image-slider-with-dots-as-indicators
 
+import Combine
 import SwiftUI
 
 
