@@ -272,7 +272,7 @@ extension CommandLineArguments {
         \.jamfHelperMode, \.miniMode, \.eulaMode, \.presentationMode, \.windowButtonsEnabled,
         \.windowResizable, \.showOnAllScreens, \.notificationGoPing, \.loginWindow, \.hideDefaultKeyboardAction,
         \.alwaysReturnUserInput, \.removeNotification, \.showSoundControls, \.hideOtherApps, \.notificationStyle,
-        \.inspectMode, \.inspectConfig, \.inspectLint, \.publishedSessionsDir,
+        \.inspectMode, \.inspectConfig, \.inspectLint, \.publishedSessionsDir
     ]
 
     /// Session/meta-level arguments that must persist across a `resetToDefaults`
@@ -283,7 +283,7 @@ extension CommandLineArguments {
         \.jsonFile, \.jsonString, \.statusLogFile, \.authkey, \.hash,
         \.getVersion, \.helpOption, \.demoOption, \.buyCoffee, \.licence,
         \.verboseLogging, \.constructionKit, \.jamfHelperMode, \.setAppIcon, \.notificationIdentifier,
-        \.inspectMode, \.inspectConfig, \.publishedSessionsDir, \.callingPid,
+        \.inspectMode, \.inspectConfig, \.publishedSessionsDir, \.callingPid
     ]
 
     /// Evaluate every argument against the supplied JSON and the command line.

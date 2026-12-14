@@ -110,7 +110,7 @@ struct OnboardingHeader: View, InspectLayoutProtocol {
     let title: String
     let message: String?
     /// The rotating `sideMessage` line, under the message as in 3.1.1; nil when none is set.
-    var sideMessage: String? = nil
+    var sideMessage: String?
     /// Every rotating line, so the seat holds the longest.
     var sideMessages: [String] = []
     @Binding var showDetails: Bool

@@ -586,17 +586,15 @@ final class DistributedNotificationsTests: XCTestCase {
 
     func testNavigateEmptyString() {
         let router = CommandRouter()
-        var called = false
-        router.onNavigateByID = { _ in called = true }
-        router.onNavigateByIndex = { _ in called = true }
+        router.onNavigateByID = { _ in }
+        router.onNavigateByIndex = { _ in }
         router.processCommand("navigate:")
         // Empty navigate should be a no-op (navigates to "" which is harmless)
     }
 
     func testDisplayDataEmptyValue() {
         let router = CommandRouter()
-        var receivedValue: String?
-        router.onDisplayData = { _, _, value, _ in receivedValue = value }
+        router.onDisplayData = { _, _, _, _ in }
         router.processCommand("display_data:step1:key:")
         // Empty value — should not crash
     }

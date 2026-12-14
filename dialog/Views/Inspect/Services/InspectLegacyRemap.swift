@@ -107,10 +107,12 @@ enum InspectLegacyRemap {
     // MARK: Steps
 
     private static func remapStep(_ step: inout [String: Any], at path: String, notes: inout [String]) {
-        rename(&step, "footerLink", to: "footerNote", at: path, notes: &notes,
-               detail: "a footer line (Markdown), where 3.1.1 drew link-styled text that did nothing when clicked")
-        rename(&step, "guideStepBadge", to: "eyebrow", at: path, notes: &notes,
-               detail: "the short chip above the title, shown where the step's layout has one")
+        notes += [
+            rename(&step, "footerLink", to: "footerNote", at: path,
+                   detail: "a footer line (Markdown), where 3.1.1 drew link-styled text that did nothing when clicked"),
+            rename(&step, "guideStepBadge", to: "eyebrow", at: path,
+                   detail: "the short chip above the title, shown where the step's layout has one")
+        ].compactMap { $0 }
 
         // Key points and bullets: appended to the step's blocks, as `guideText` is (StepCanonicalization).
         let blocksKey = step["content"] == nil && step["guidanceContent"] != nil ? "guidanceContent" : "content"
@@ -182,15 +184,15 @@ enum InspectLegacyRemap {
     // MARK: Helpers
 
     /// Old key → new key on one object. The new key wins when both are set; the old one is always removed.
+    /// Returns the lint note, or nil when the old key was absent.
     private static func rename(_ dict: inout [String: Any], _ old: String, to new: String, at path: String,
-                               notes: inout [String], detail: String) {
-        guard let value = dict.removeValue(forKey: old) else { return }
+                               detail: String) -> String? {
+        guard let value = dict.removeValue(forKey: old) else { return nil }
         if dict[new] != nil {
-            notes.append("\(path): legacy key '\(old)' is redundant: '\(new)' is set and wins. Remove '\(old)'.")
-            return
+            return "\(path): legacy key '\(old)' is redundant: '\(new)' is set and wins. Remove '\(old)'."
         }
         dict[new] = value
-        notes.append("\(path): legacy key '\(old)' remapped → '\(new)', \(detail). Use \"\(new)\": \(json(value)) instead.")
+        return "\(path): legacy key '\(old)' remapped → '\(new)', \(detail). Use \"\(new)\": \(json(value)) instead."
     }
 
     private static func append(_ block: [String: Any], to step: inout [String: Any], key: String) {

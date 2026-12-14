@@ -59,10 +59,10 @@ final class ButtonActionRunner {
         posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETPGROUP))
         posix_spawnattr_setpgroup(&attributes, 0)
 
-        var argv: [UnsafeMutablePointer<CChar>?] = ["/bin/zsh", "-c", command].map { strdup($0) } + [nil]
+        let argv: [UnsafeMutablePointer<CChar>?] = ["/bin/zsh", "-c", command].map { strdup($0) } + [nil]
         defer { argv.forEach { free($0) } }
 
-        var environment: [UnsafeMutablePointer<CChar>?] = ProcessInfo.processInfo.environment.map { strdup("\($0.key)=\($0.value)") } + [nil]
+        let environment: [UnsafeMutablePointer<CChar>?] = ProcessInfo.processInfo.environment.map { strdup("\($0.key)=\($0.value)") } + [nil]
         defer { environment.forEach { free($0) } }
 
         var pid: pid_t = 0

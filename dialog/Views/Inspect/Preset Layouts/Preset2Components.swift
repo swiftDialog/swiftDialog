@@ -152,9 +152,13 @@ struct Preset2CardPager: View, InspectLayoutProtocol {
         let maxStart = max(0, count - perPage)
         let lastSlot = perPage >= 3 ? perPage - 2 : perPage - 1
         let target: Int
-        if anchor > start + lastSlot { target = anchor - lastSlot }
-        else if anchor < start { target = anchor }
-        else { target = start }
+        if anchor > start + lastSlot {
+            target = anchor - lastSlot
+        } else if anchor < start {
+            target = anchor
+        } else {
+            target = start
+        }
         return min(max(0, target), maxStart)
     }
 

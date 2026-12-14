@@ -282,11 +282,11 @@ extension DialogUpdatableContent {
             if observedUserInputState.dropdownItems.indices.contains(index) { observedUserInputState.dropdownItems[index].selectedValue = value }
             if userInputState.dropdownItems.indices.contains(index) { userInputState.dropdownItems[index].selectedValue = value }
         }
-        for (index, value) in resets.numbers {
-            if observedUserInputState.numberInputs.indices.contains(index) { setNumberValue(id: observedUserInputState.numberInputs[index].id, value) }
+        for (index, value) in resets.numbers where observedUserInputState.numberInputs.indices.contains(index) {
+            setNumberValue(id: observedUserInputState.numberInputs[index].id, value)
         }
-        for (index, value) in resets.buttonRowSelections {
-            if observedUserInputState.buttonRows.indices.contains(index) { setButtonSelection(rowID: observedUserInputState.buttonRows[index].id, value: value) }
+        for (index, value) in resets.buttonRowSelections where observedUserInputState.buttonRows.indices.contains(index) {
+            setButtonSelection(rowID: observedUserInputState.buttonRows[index].id, value: value)
         }
         for (position, value) in resets.colours {
             let row = position[0], item = position[1]

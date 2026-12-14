@@ -182,7 +182,7 @@ final class Preset6StepAdoptionTests: XCTestCase {
         ]}
         """)
         XCTAssertEqual(c.steps?.count, 5)
-        var advisories: [String] = []
+        let advisories: [String] = []
         let again = InspectConfig.canonicalizeSteps(c.steps)
         XCTAssertEqual(again?.count, 5, "a second pass adds nothing")
         _ = advisories
