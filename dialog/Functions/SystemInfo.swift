@@ -96,17 +96,20 @@ public var deviceHardwareModel: String {
 
 public extension ProcessInfo {
     var osName: String {
-        let version = self.operatingSystemVersion
-        switch version.majorVersion {
+        ProcessInfo.osName(majorVersion: self.operatingSystemVersion.majorVersion)
+    }
+
+    static func osName(majorVersion: Int) -> String {
+        switch majorVersion {
+        case 27: return "Golden Gate"
+        case 26: return "Tahoe"
         case 15: return "Sequoia"
         case 14: return "Sonoma"
         case 13: return "Ventura"
         case 12: return "Monterey"
         case 11: return "Big Sur"
-        case 10: break
-        default: return "macOS \(version.majorVersion)"
+        default: return "macOS \(majorVersion)"
         }
-        return "macOS \(version.majorVersion)"
     }
 }
 
