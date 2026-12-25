@@ -210,6 +210,14 @@ func executeOnAdvanceCallback(command: String, cardIndex: Int, cardId: String?, 
     }
 }
 
+/// What button 1 runs: --button1shellaction wins over --button1action, as in the return key handler.
+func button1Action(_ args: CommandLineArguments) -> (action: String, isShell: Bool) {
+    if args.button1ShellActionOption.present {
+        return (args.button1ShellActionOption.value, true)
+    }
+    return (args.button1ActionOption.present ? args.button1ActionOption.value : "", false)
+}
+
 func buttonAction(action: String, exitCode: Int32, executeShell: Bool, shouldQuit: Bool = true, observedObject: DialogUpdatableContent, isCardsMode: Bool = false) {
     // button1 / button2 can't dismiss the dialog while page button actions are still running.
     // (Every other way of quitting is a force quit and kills them.)

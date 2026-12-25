@@ -119,6 +119,8 @@ struct ButtonBarView: View {
                           keyboardShortcut: observedData.appProperties.button1DefaultAction,
                           buttonFontSize: observedData.appProperties.buttonTextSize,
                           buttonStyle: observedData.appProperties.buttonSize,
+                          action: button1Action(observedData.args).action,
+                          isShellCommand: button1Action(observedData.args).isShell,
                           isCardsNextButton: cardState.isWizardMode,
                           isNavigationDoneButton: cardState.isNavigationStyle,
                           shouldQuit: cardState.isWizardMode ? cardState.isLastCard : true,

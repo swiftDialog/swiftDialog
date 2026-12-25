@@ -299,6 +299,22 @@ class dialogTests: XCTestCase {
     // MARK: - EventType wire format
 
     /// External consumers parse `userInfo["event"]` as a string, so the raw values are a contract.
+    func testButton1ActionFromArguments() {
+        var args = CommandLineArguments()
+        XCTAssertEqual(button1Action(args).action, "")
+        XCTAssertFalse(button1Action(args).isShell)
+
+        args.button1ActionOption.present = true
+        args.button1ActionOption.value = "https://github.com/"
+        XCTAssertEqual(button1Action(args).action, "https://github.com/")
+        XCTAssertFalse(button1Action(args).isShell)
+
+        args.button1ShellActionOption.present = true
+        args.button1ShellActionOption.value = "/usr/bin/true"
+        XCTAssertEqual(button1Action(args).action, "/usr/bin/true")
+        XCTAssertTrue(button1Action(args).isShell)
+    }
+
     func testEventTypeRawValues() {
         XCTAssertEqual(DialogNotifications.EventType.ready.rawValue, "ready")
         XCTAssertEqual(DialogNotifications.EventType.exit.rawValue, "exit")
