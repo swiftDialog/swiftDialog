@@ -19,6 +19,15 @@ class dialogTests: XCTestCase {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
+    func testOSNameForMajorVersion() {
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 27), "Golden Gate")
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 26), "Tahoe")
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 15), "Sequoia")
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 11), "Big Sur")
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 10), "macOS 10")
+        XCTAssertEqual(ProcessInfo.osName(majorVersion: 28), "macOS 28")
+    }
+
     func testExample() throws {
         // This is an example of a functional test case.
         // Use XCTAssert and related functions to verify your tests produce the correct results.
