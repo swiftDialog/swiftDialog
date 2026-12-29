@@ -28,6 +28,15 @@ class dialogTests: XCTestCase {
         XCTAssertEqual(ProcessInfo.osName(majorVersion: 28), "macOS 28")
     }
 
+    // GitHub #735: hiding the first window at launch sometimes hid the notification itself.
+    func testPseudoNotificationPanelIsNotTheUnusedMainWindow() {
+        let panel = NSPanel()
+        let window = NSWindow()
+        XCTAssertNil(unusedMainWindow(in: [panel]))
+        XCTAssertTrue(unusedMainWindow(in: [panel, window]) === window)
+        XCTAssertTrue(unusedMainWindow(in: [window, panel]) === window)
+    }
+
     func testExample() throws {
         // This is an example of a functional test case.
         // Use XCTAssert and related functions to verify your tests produce the correct results.
