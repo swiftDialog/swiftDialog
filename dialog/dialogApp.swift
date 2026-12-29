@@ -56,9 +56,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         // Pseudo notification mode: hide main window, suppress dock icon, keep app alive.
         if appvars.isPseudoNotificationMode {
             NSApp.setActivationPolicy(.accessory)
-            if let window = NSApplication.shared.windows.first {
-                window.orderOut(nil)
-            }
+            unusedMainWindow(in: NSApplication.shared.windows)?.orderOut(nil)
             return
         }
 

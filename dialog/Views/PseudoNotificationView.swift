@@ -66,6 +66,14 @@ func removePseudoNotification(identifier: String?) {
     }
 }
 
+// MARK: - Main Window
+
+/// The app's main window, which pseudo notifications don't use and which is hidden at launch.
+/// The notification's own panel can already be on screen by then, and must stay there (GitHub #735).
+func unusedMainWindow(in windows: [NSWindow]) -> NSWindow? {
+    windows.first { !($0 is NSPanel) }
+}
+
 // MARK: - PseudoNotificationView
 
 struct PseudoNotificationView: View {
